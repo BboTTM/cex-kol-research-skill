@@ -1,0 +1,4 @@
+interface:
+  display_name: "CEX KOL Research"
+  short_description: "Research verified multilingual CEX KOL lists"
+  default_prompt: "Use $cex-kol-research-skill to research and deliver a verified multilingual CEX KOL workbook."
