@@ -1,4 +1,4 @@
 interface:
   display_name: "CEX KOL Research"
-  short_description: "Research verified multi-platform CEX KOL lists"
-  default_prompt: "Use $cex-kol-research-skill to research X, Telegram, YouTube, and Instagram and deliver a verified multilingual CEX KOL workbook."
+  short_description: "参数化调研、核验并交付多平台CEX KOL Excel名单"
+  default_prompt: "使用 $cex-kol-research-skill，调研【地区】的【目标人数或不限量】【交易所名单/排名范围】CEX KOL，按默认规则分级补足并直接输出Excel。"
