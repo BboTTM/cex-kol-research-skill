@@ -1,0 +1,130 @@
+{
+  "brief": {
+    "region": "边界测试",
+    "promotionStart": "2026-01-01",
+    "promotionEnd": "2026-08-10",
+    "targetCreators": 5,
+    "exchanges": [
+      "Bad/Name",
+      "bad:name",
+      "History",
+      "   ",
+      "'Quoted'",
+      "123456789012345678901234567890-one",
+      "123456789012345678901234567890-two"
+    ]
+  },
+  "master": [
+    {
+      "creatorKey": "creator:cross-b",
+      "name": "Cross B",
+      "platform": "X",
+      "profileUrl": "https://example.com/cross-b?raw=1&full=yes",
+      "followers": 10000,
+      "grade": "B级",
+      "status": "正式",
+      "activityUrl": "https://example.com/cross-b/activity"
+    },
+    {
+      "creatorKey": "creator:cross-b",
+      "name": "Duplicate Cross B",
+      "platform": "X",
+      "profileUrl": "https://example.com/duplicate",
+      "followers": 99999,
+      "grade": "B级",
+      "status": "正式"
+    },
+    {
+      "creatorKey": "creator:c",
+      "name": "Orange C",
+      "platform": "YouTube",
+      "profileUrl": "https://example.com/orange-c",
+      "followers": 9000,
+      "grade": "C级",
+      "status": "正式"
+    },
+    {
+      "creatorKey": "creator:a",
+      "name": "Fallback A",
+      "platform": "X",
+      "profileUrl": "https://example.com/fallback-a",
+      "followers": 50000,
+      "grade": "A级",
+      "status": "正式"
+    },
+    {
+      "creatorKey": "creator:listed-history",
+      "name": "Listed History",
+      "platform": "X",
+      "profileUrl": "https://example.com/listed-history",
+      "followers": 60000,
+      "grade": "A级",
+      "status": "正式"
+    },
+    {
+      "creatorKey": "creator:baseline-history",
+      "name": "Baseline History",
+      "platform": "Telegram",
+      "profileUrl": "https://example.com/baseline-history",
+      "followers": 1200,
+      "grade": "历史保留",
+      "status": "历史保留"
+    }
+  ],
+  "historical": ["creator:listed-history"],
+  "relations": [
+    {
+      "creatorKey": "creator:cross-b",
+      "exchange": "Bad/Name",
+      "platform": "X",
+      "profileUrl": "https://example.com/cross-b?raw=1&full=yes",
+      "followers": 10000,
+      "postDate": "2026-06-01",
+      "postUrl": "https://example.com/old?raw=1&full=yes"
+    },
+    {
+      "creatorKey": "creator:cross-b",
+      "exchange": "Bad/Name",
+      "platform": "X",
+      "profileUrl": "https://example.com/cross-b?raw=1&full=yes",
+      "followers": 10000,
+      "postDate": "2026-08-01",
+      "postUrl": "https://example.com/latest?raw=1&full=yes"
+    },
+    {
+      "creatorKey": "creator:cross-b",
+      "exchange": "bad:name",
+      "platform": "X",
+      "profileUrl": "https://example.com/cross-b?raw=1&full=yes",
+      "followers": 10000,
+      "postDate": "2026-07-01",
+      "postUrl": "https://example.com/second-exchange"
+    },
+    {
+      "creatorKey": "creator:c",
+      "exchange": "Bad/Name",
+      "platform": "YouTube",
+      "profileUrl": "https://example.com/orange-c",
+      "followers": 500,
+      "postDate": "2026-07-15",
+      "postUrl": "https://example.com/orange-post"
+    },
+    {
+      "creatorKey": "creator:a",
+      "exchange": "Bad/Name",
+      "platform": "X",
+      "profileUrl": "https://example.com/fallback-a",
+      "postDate": "2026-07-20",
+      "postUrl": "https://example.com/fallback-post"
+    },
+    {
+      "creatorKey": "creator:a",
+      "exchange": "",
+      "platform": "X",
+      "profileUrl": "https://example.com/fallback-a",
+      "followers": 999999,
+      "postDate": "2026-08-09",
+      "postUrl": "https://example.com/missing-exchange"
+    }
+  ]
+}

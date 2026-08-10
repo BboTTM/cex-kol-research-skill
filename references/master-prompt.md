@@ -1,83 +1,73 @@
-# 可直接使用的多平台 KOL 调研主提示词
+# Prompt and parameter contract
+
+## One-line template
 
 ```text
-请全面调研并交付一份【目标交易所】多平台 KOL 名单 Excel。
-
-目标交易所：
-- 【交易所 A】
-- 【交易所 B】
-
-平台：
-- X
-- Telegram
-- YouTube
-- Instagram
-
-纳入标准：
-1. 对应平台的 Followers/Subscribers 必须严格大于【500】。
-2. 宣传内容发布日期在【2026-01-01】至【今天】之间。
-3. KOL 在时间范围内明确宣传目标交易所、产品、活动、推荐链接、返佣、交易赛、Card、Earn、AMA/Space、上币联动或用户利益即可计入。
-4. 必须阅读完整上下文，不能只凭品牌关键词。
-5. YouTube 不得只查标题：必须同时排查视频简介和可用字幕。标题没有交易所，但片中短口播、简介内嵌注册链接、优惠码、返佣或活动链接，也视为有效推广。
-6. 同一个视频同时推广两家交易所时，两家分别记录并参与双品牌红底判断。
-7. 关停、提币提醒、诉讼、黑客、诈骗指控、负面评价、历史回顾、创始人观点或中性新闻不算宣传。
-8. 项目方仅宣布自己在交易所上币、或内容只把交易所列为交易场所，不算 KOL 推广。
-9. 交易所官方、项目方、协议方、媒体新闻号、机器人、企业合作方账号全部去掉。
-10. 员工个人账号可以保留，但账户类型标记为“员工型KOL”。
-11. TG 只从同一创作者的主页或内容简介中提取；没写就留空，不得按名字猜测。
-
-全面搜索要求：
-- 优先使用各平台实时数据工具；不可用时继续使用公开搜索、搜索引擎、页面元数据、频道 RSS、公开字幕及逐条内容详情接口。
-- 每家交易所分别搜索品牌、别名、地区账号、产品名、官方注册链接域名、sponsor、partner、ambassador、affiliate、referral、register、bonus、giveaway、campaign、competition、reward、Earn、Card、AMA、Space、review、tutorial。
-- 系统覆盖英语、中文、西班牙语、葡萄牙语、土耳其语、印尼语/马来语、越南语、俄语、乌克兰语、波兰语、法语、德语、意大利语、罗马尼亚语、日语、韩语、阿拉伯语、波斯语、泰语、菲律宾语、印地语、孟加拉语、泰卢固语和乌尔都语。
-- 对新增的单品牌 KOL，继续搜索其是否宣传过另一家交易所。
-- 合并不同搜索来源，按 canonical content ID 去重。
-
-平台核验：
-- X：完整推文、粉丝数、简介、日期、语言、canonical status URL。
-- Telegram：公开消息永久链接、频道/群成员数；排除官方频道、项目频道和纯新闻转发。
-- YouTube：title + shortDescription + manual/auto captions；频道订阅数和 RSS 精确发布日期；每个品牌独立判断；保留 channel + exchange 的最近有效视频。
-- Instagram：caption/Reel、合作标签、注册链接/优惠码、发布日期、粉丝数和直接 permalink。
-
-账户类型只能使用：
-- 个人KOL
-- 员工型KOL
-- AMA/Space营销频道
-- 社区/Calls频道
-
-Excel 表头：
-Name | 平台 | 账号/主页 | Followers | TG | Followers | 账户类型 | Comments | 语种 | 最近一条宣传目标交易所的内容链接
-
-Comments 格式：
-YYYY-MM-DD｜交易所｜平台证据类型；简短证据摘要
-
-YouTube 平台证据类型：
-- YouTube视频推广
-- YouTube片中/简介内嵌推广
-- 标题没有品牌时注明“非主标题推广”
-
-Excel 要求：
-1. 每家交易所单独一个子表，不需要待二次核验表。
-2. 每个子表按对应平台 Followers 从高到低排序。
-3. 账号主页、TG 和宣传内容链接必须是真正可点击的超链接。
-4. 同时宣传两家交易所的 KOL，在两张子表中整行使用浅红背景、深红粗体。
-5. 仅在明确证明跨平台账号属于同一创作者时才合并身份；同名不能作为证据。
-6. 冻结表头，数字使用千分位，列宽和换行清晰可读。
-7. 保持现有已接受版本的格式和判定逻辑。
-
-最终 Review：
-- Followers 是否全部 >【500】
-- 日期是否全部位于【开始日期】至【检索截止日期】
-- 是否有重复 exchange + platform + profile
-- 是否残留官方号、项目方、新闻号、机器人
-- 每条是否属于明确正向宣传
-- YouTube 是否排查标题、简介和可用字幕
-- 是否有无效主页、TG 或内容链接
-- 双品牌红底是否与最终交集一致
-- 每张表是否可读、无严重截断、无公式错误
-- 输出各交易所和各平台数量、合计、净新增/删除、双品牌人数、TG 数量和检索截止日期
-
-请直接完成搜索、人工语义核验和 Excel 交付。不要把未解决候选放进最终表，也不要为了数量降低宣传判定标准。
+使用 $cex-kol-research-skill，调研【地区】的【目标人数或不限量】【交易所名单/排名范围】CEX KOL，推广时间【开始日期】至【结束日期】；排除【交易所，可空】，优先【平台，可空】，按默认规则分级补足并直接输出Excel。
 ```
 
-替换方括号中的交易所、日期、门槛和平台即可使用。
+Example:
+
+```text
+使用 $cex-kol-research-skill，调研拉美地区不限量的CMC现货5–20名交易所CEX KOL，推广时间2025-01-01至今天；排除XT.COM，优先X和Telegram，按默认规则分级补足并直接输出Excel。
+```
+
+Minimal form:
+
+```text
+用CEX KOL skill抓200个拉美CMC5–20所KOL，排除XT，X和TG优先。
+```
+
+## Defaults
+
+| Parameter | Default |
+|---|---|
+| `promotionStart` | `2025-01-01` |
+| `promotionEnd` | execution date |
+| `platforms` | X, Telegram, YouTube, Instagram |
+| `followersThreshold` | strict `>500` on the evidence platform |
+| `cryptoActiveDays` | 180 |
+| `quotaPolicy` | `tiered` (A/B formal plus C supplement) |
+| `platformMix` | natural distribution; named platforms are soft priority |
+| `targetCreators` | unlimited when omitted |
+| `outputMode` | `business` |
+
+Only exchange scope and region are blocking. Do not ask about omitted defaults.
+
+## Full JSON override
+
+```json
+{
+  "exchangeScope": {
+    "provider": "CMC",
+    "market": "spot",
+    "startRank": 5,
+    "endRank": 20,
+    "snapshotDate": "2026-08-10"
+  },
+  "exclusions": ["XT.COM"],
+  "region": "拉美",
+  "languages": ["西班牙语", "葡萄牙语"],
+  "targetCreators": 200,
+  "promotionStart": "2025-01-01",
+  "promotionEnd": "2026-08-10",
+  "platforms": ["X", "Telegram", "YouTube", "Instagram"],
+  "followersThreshold": 500,
+  "cryptoActiveDays": 180,
+  "quotaPolicy": "tiered",
+  "platformMix": { "priority": ["X", "Telegram"], "hardQuota": false },
+  "baselineWorkbook": null,
+  "outputMode": "business"
+}
+```
+
+An explicit JSON value overrides the default. An explicit exchange list replaces ranking scope.
+
+## Interpretation rules
+
+- `200个` means a minimum goal of 200 unique creators after verified cross-platform identity merging. It is not a cap; deliver every qualified creator found after the stop condition is met.
+- `X和TG优先` changes search order and effort, not evidence standards or hard quotas.
+- `不限量` means finish the matrix and two zero-addition reverse rounds.
+- `今天` resolves to the execution date and is frozen in the run brief.
+- CMC ranges require a dated spot-ranking snapshot and must not silently change during a run.
+- A baseline workbook preserves accepted creator keys; invalid rows become historical rather than formal.
